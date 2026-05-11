@@ -28,7 +28,7 @@ att-spam-detector/
 
 ```bash
 conda env create -f environment.yml
-conda activate att-spam-detector
+conda activate att
 pip install -e .
 
 # Placer le dataset
