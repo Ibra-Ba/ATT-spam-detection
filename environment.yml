@@ -1,0 +1,31 @@
+name: att
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10
+  - pip
+
+  # Data science core
+  - numpy=1.26.*
+  - pandas=2.2.*
+  - scikit-learn=1.4.*
+
+  # PyTorch (CPU — remplacer par pytorch-cuda=12.1 si GPU dispo)
+  - pytorch::pytorch=2.3.*
+  - pytorch::torchvision=0.18.*
+  - pytorch::cpuonly
+
+  # Jupyter
+  - jupyterlab=4.*
+  - ipykernel
+  - ipywidgets
+
+  # Visualisation
+  - matplotlib=3.8.*
+  - seaborn=0.13.*
+
+  - pip:
+      - -r requirements.txt

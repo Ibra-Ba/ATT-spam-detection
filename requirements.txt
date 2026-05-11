@@ -1,0 +1,9 @@
+# Hugging Face ecosystem
+transformers==4.41.*
+tokenizers==0.19.*
+datasets==2.19.*
+huggingface-hub==0.23.*
+
+# Utilities
+tqdm==4.66.*
+python-dotenv==1.0.*
