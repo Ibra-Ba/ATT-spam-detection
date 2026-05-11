@@ -24,19 +24,14 @@ def get_splits(df: pd.DataFrame):
     Retourne (X_train, X_val, X_test, y_train, y_val, y_test)
     avec split stratifié 80 / 10 / 10.
     """
-    X = df["text"].to_numpy()
-    y = df["label_int"].to_numpy()
+    # to_numpy(dtype=...) évite les ChunkedArray pyarrow (pandas 2.x)
+    X = df["text"].to_numpy(dtype=str)
+    y = df["label_int"].to_numpy(dtype=int)
 
     X_train, X_tmp, y_train, y_tmp = train_test_split(
-        X, y,
-        test_size=0.20,
-        random_state=RANDOM_SEED,
-        stratify=y,
+        X, y, test_size=0.20, random_state=RANDOM_SEED, stratify=y,
     )
     X_val, X_test, y_val, y_test = train_test_split(
-        X_tmp, y_tmp,
-        test_size=0.50,
-        random_state=RANDOM_SEED,
-        stratify=y_tmp,
+        X_tmp, y_tmp, test_size=0.50, random_state=RANDOM_SEED, stratify=y_tmp,
     )
     return X_train, X_val, X_test, y_train, y_val, y_test
